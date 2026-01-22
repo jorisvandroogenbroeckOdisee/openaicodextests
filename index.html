@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mijn Optredens Archief</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Mijn live-archief</p>
+        <h1>Concerten, festivals & comedy bijhouden</h1>
+        <p class="subheading">
+          Filter op type, locatie of artiest. Voeg je eigen optredens toe en upload een foto.
+        </p>
+      </div>
+      <div class="stats">
+        <div>
+          <p class="stat" id="totalCount">0</p>
+          <p>Totaal events</p>
+        </div>
+        <div>
+          <p class="stat" id="musicCount">0</p>
+          <p>Muziek</p>
+        </div>
+        <div>
+          <p class="stat" id="otherCount">0</p>
+          <p>Overig</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Filteren</h2>
+        <div class="filters">
+          <label>
+            Zoek op naam of locatie
+            <input type="search" id="searchInput" placeholder="Bv. De Roma, Amsterdam..." />
+          </label>
+          <label>
+            Type event
+            <select id="typeFilter">
+              <option value="all">Alles</option>
+              <option value="concert">Concert</option>
+              <option value="festival">Festival</option>
+              <option value="comedy">Comedy</option>
+              <option value="theater">Theater</option>
+              <option value="other">Overig</option>
+            </select>
+          </label>
+          <label>
+            Jaar
+            <select id="yearFilter">
+              <option value="all">Alle jaren</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Nieuw optreden toevoegen</h2>
+        <form id="eventForm" class="form-grid">
+          <label>
+            Naam / artiest
+            <input type="text" id="eventName" required />
+          </label>
+          <label>
+            Datum
+            <input type="date" id="eventDate" required />
+          </label>
+          <label>
+            Type
+            <select id="eventType" required>
+              <option value="concert">Concert</option>
+              <option value="festival">Festival</option>
+              <option value="comedy">Comedy</option>
+              <option value="theater">Theater</option>
+              <option value="other">Overig</option>
+            </select>
+          </label>
+          <label>
+            Locatie
+            <input type="text" id="eventLocation" required />
+          </label>
+          <label>
+            Setlist.fm link (optioneel)
+            <input type="url" id="eventSetlist" placeholder="https://www.setlist.fm/..." />
+          </label>
+          <label>
+            Foto upload (optioneel)
+            <input type="file" id="eventPhoto" accept="image/*" />
+          </label>
+          <label class="notes">
+            Notities
+            <textarea id="eventNotes" rows="3" placeholder="Bijv. favoriete moment, gasten..."></textarea>
+          </label>
+          <button type="submit">Opslaan</button>
+        </form>
+        <p class="helper">
+          Tip: je eigen events worden lokaal in je browser opgeslagen. Foto's worden als kleine preview
+          opgeslagen.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Bezochte optredens</h2>
+        <div id="eventGrid" class="grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        ⚠️ Google Calendar import is niet mogelijk zonder jouw toestemming. Je kan events handmatig
+        toevoegen met dezelfde velden.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
